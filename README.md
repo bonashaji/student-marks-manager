@@ -1,7 +1,7 @@
 # Student-Marks-Manager
 A menu based program to store student's marks and give its average and grade.
 ## Features
-- Adds mark
+- Add a mark with its subject's name
 - Displays all marks
 - Shows grade and average
 - Exits from the program
