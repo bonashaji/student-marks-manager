@@ -8,6 +8,12 @@ def get_grade(average):
     else:
         return "Fail"
 marks=[]
+try:
+    with open("marks.txt","r") as file:
+        for line in file:
+            marks.append(int(line))
+except FileNotFoundError:
+    pass            
 while True:
     print("1.Add a mark")
     print("2.Show all marks")
@@ -21,6 +27,8 @@ while True:
             print("Invalid mark")
         else:    
             marks.append(mark)
+            with open("marks.txt","a") as file:
+                file.write(f"{mark}\n")
             print("Marks added")
     elif choice == "2":
         if len(marks)==0:
