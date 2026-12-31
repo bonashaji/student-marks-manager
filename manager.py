@@ -22,14 +22,17 @@ while True:
     choice=input("Choose an option:")
 
     if choice == "1":
-        mark=int(input("Enter the mark:"))
-        if mark < 0 or mark > 100:
-            print("Invalid mark")
-        else:    
-            marks.append(mark)
-            with open("marks.txt","a") as file:
-                file.write(f"{mark}\n")
-            print("Marks added")
+        try:    
+            mark=int(input("Enter the mark:"))
+            if mark < 0 or mark > 100:
+                print("Invalid mark")
+            else:    
+                marks.append(mark)
+                with open("marks.txt","a") as file:
+                    file.write(f"{mark}\n")
+                print("Marks added")
+        except ValueError:
+            print("Please type a number")        
     elif choice == "2":
         if len(marks)==0:
             print("No marks yet")
