@@ -7,11 +7,12 @@ def get_grade(average):
         return "C"
     else:
         return "Fail"
-marks=[]
+marks={}
 try:
-    with open("marks.txt","r") as file:
+    with open("marks2.txt","r") as file:
         for line in file:
-            marks.append(int(line))
+            subject,mark = line.split(",")
+            marks[subject] = int(mark)
 except FileNotFoundError:
     pass            
 while True:
@@ -23,13 +24,14 @@ while True:
 
     if choice == "1":
         try:    
-            mark=int(input("Enter the mark:"))
+            subject=input("Subject:")
+            mark=int(input(f"Mark of {subject} :"))
             if mark < 0 or mark > 100:
                 print("Invalid mark")
             else:    
-                marks.append(mark)
-                with open("marks.txt","a") as file:
-                    file.write(f"{mark}\n")
+                marks[subject] = mark
+                with open("marks2.txt","a") as file:
+                    file.write(f"{subject},{mark}\n")
                 print("Marks added")
         except ValueError:
             print("Please type a number")        
@@ -37,15 +39,17 @@ while True:
         if len(marks)==0:
             print("No marks yet")
         else:
-            print("Marks=",marks)   
+            for subject,mark in marks.items():
+                print(subject,mark)   
     elif choice == "3":
         if len(marks)==0:
             print("No marks yet")             
         else:
-            average = sum(marks)/len(marks) 
+            average = sum(marks.values())/len(marks) 
             print("Average=",average)
             print("Grade=",get_grade(average))   
     elif choice == "4":
         print("You are exiting from program")
         break
+
 
