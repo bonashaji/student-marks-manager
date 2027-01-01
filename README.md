@@ -11,3 +11,4 @@ py manager.py
 ## What I learned
 - Using loops,lists and functions together
 - Checking for wrong input
+Build as first year Python project.
